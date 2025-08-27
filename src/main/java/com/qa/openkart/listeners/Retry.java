@@ -5,22 +5,19 @@ import org.testng.ITestResult;
 
 public class Retry implements IRetryAnalyzer {
 
-	private int count = 0;
-	private static int maxTry = 3;
+    private int count = 0;  // Keeps track of retry count
+    private static final int MAX_RETRY_COUNT = 3; // Maximum retry attempts
 
-	@Override
-	public boolean retry(ITestResult iTestResult) {
-		if (!iTestResult.isSuccess()) { // Check if test not succeed
-			if (count < maxTry) { // Check if max try count is reached
-				count++; // Increase the maxTry count by 1
-				iTestResult.setStatus(ITestResult.FAILURE); // Mark test as failed
-				return true; // Tells TestNG to re-run the test
-			} else {
-				iTestResult.setStatus(ITestResult.FAILURE); // If maxCount reached, test marked as failed
-			}
-		} else {
-			iTestResult.setStatus(ITestResult.SUCCESS); // If test passes, TestNG marks it as passed
-		}
-		return false;
-	}
+    @Override
+    public boolean retry(ITestResult result) {
+        // Check if test failed
+        if (!result.isSuccess()) {
+            if (count < MAX_RETRY_COUNT) {
+                count++;  // Increment retry count
+                return true;  // Retry the test
+            }
+        }
+        // No retries if test passed or max retries reached
+        return false;
+    }
 }

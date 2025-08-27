@@ -4,14 +4,11 @@
 <suite name="LoginSuite" thread-count="5" verbose="4"
 	parallel="tests">
 
-	<listeners>
-		<listener
-			class-name="com.qa.openkart.listeners.ExtentReportListener" />
-		<listener
-			class-name="com.qa.openkart.listeners.TestAllureListener" />
-		<listener
-			class-name="com.qa.openkart.listeners.AnnotationTransformer" />
-	</listeners>
+<listeners> 
+	<listener class-name="com.qa.openkart.listeners.ExtentReportListener" /> 
+	<listener class-name="com.qa.openkart.listeners.TestAllureListener" /> 
+	<listener class-name="com.qa.openkart.listeners.AnnotationTransformer" /> 
+</listeners>
 
 
 
@@ -22,7 +19,7 @@
 		</classes>
 	</test>
 
-<!-- 	<test name="AccountTest">
+	<test name="AccountTest">
 		<parameter name="browser" value="edge" />
 		<classes>
 			<class name="com.qa.openkart.tests.AccountsPageTest" />
@@ -39,5 +36,5 @@
 		<classes>
 			<class name="com.qa.openkart.tests.RegisterPageTest" />
 		</classes>
-	</test> -->
+	</test>
 </suite>
