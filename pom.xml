@@ -1,154 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>FrameWork_POM_Series</groupId>
-  <artifactId>FrameWork_POM_Series</artifactId>
+  <groupId>com.qa.framework</groupId>
+  <artifactId>openkart</artifactId>
   <version>0.0.1-SNAPSHOT</version>
 
-  <name>FrameWork_POM_Series</name>
-  <!-- FIXME change it to the project's website -->
+  <name>OpenKart Framework</name>
   <url>http://www.example.com</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>11</maven.compiler.release>
-    <aspectj.version>1.9.21</aspectj.version> <!-- or latest version -->
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+    <aspectj.version>1.9.21</aspectj.version>
+    <allure.version>2.23.0</allure.version>
+    <testng.version>7.7.0</testng.version>
+    <selenium.version>4.33.0</selenium.version>
+    <poi.version>5.4.0</poi.version>
+    <log4j.version>2.22.0</log4j.version>
+    <slf4j.version>1.7.36</slf4j.version>
   </properties>
 
-
   <dependencies>
+
+    <!-- Selenium -->
     <dependency>
-	    <groupId>org.seleniumhq.selenium</groupId>
-	    <artifactId>selenium-java</artifactId>
-	    <version>4.33.0</version>
-	</dependency>
-	
-	<dependency>
-	    <groupId>org.testng</groupId>
-	    <artifactId>testng</artifactId>
-	    <version>7.10.0</version>
-	    <scope>test</scope>
-	</dependency>
-	
-	<dependency>
-	    <groupId>org.apache.poi</groupId>
-	    <artifactId>poi</artifactId>
-	    <version>5.4.0</version>
-	</dependency>
-	<dependency>
-	    <groupId>org.apache.poi</groupId>
-	    <artifactId>poi-ooxml</artifactId>
-	    <version>5.4.0</version>
-	</dependency>
-	<dependency>
-	    <groupId>org.apache.poi</groupId>
-	    <artifactId>poi-ooxml-schemas</artifactId>
-	    <version>4.1.0</version>
-	</dependency>
-	<dependency>
-	    <groupId>org.apache.poi</groupId>
-	    <artifactId>poi-scratchpad</artifactId>
-	    <version>5.3.0</version>
-	</dependency>	
-	<dependency>
-	    <groupId>org.apache.poi</groupId>
-	    <artifactId>ooxml-schemas</artifactId>
-	    <version>1.4</version>
-	</dependency>
-	<dependency>
-	    <groupId>org.apache.poi</groupId>
-	    <artifactId>openxml4j</artifactId>
-	    <version>1.0-beta</version>
-	</dependency>
-	
-	<dependency>
-	    <groupId>org.slf4j</groupId>
-	    <artifactId>slf4j-simple</artifactId>
-	    <version>1.7.36</version> <!-- or latest stable version -->
-	</dependency>
-	
-	<dependency>
-	    <groupId>org.apache.logging.log4j</groupId>
-	    <artifactId>log4j-core</artifactId>
-	    <version>2.22.0</version>
-	</dependency>
-	
-	<dependency>
-	    <groupId>org.apache.logging.log4j</groupId>
-	    <artifactId>log4j-api</artifactId>
-	    <version>2.22.0</version>
-	</dependency>
-	
-	<dependency>
-	    <groupId>com.aventstack</groupId>
-	    <artifactId>extentreports</artifactId>
-	    <version>5.1.2</version>
-	</dependency>
-	 
-	 <dependency>
-        <groupId>io.qameta.allure</groupId>
-        <artifactId>allure-testng</artifactId>
-        <version>2.23.0</version>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>${selenium.version}</version>
     </dependency>
-	
-	<dependency>
-        <groupId>org.aspectj</groupId>
-        <artifactId>aspectjweaver</artifactId>
-        <version>${aspectj.version}</version>
+
+    <!-- TestNG -->
+    <dependency>
+      <groupId>org.testng</groupId>
+      <artifactId>testng</artifactId>
+      <version>${testng.version}</version>
+      <scope>test</scope>
     </dependency>
-	
+
+    <!-- Apache POI for Excel -->
+    <dependency>
+      <groupId>org.apache.poi</groupId>
+      <artifactId>poi-ooxml</artifactId>
+      <version>${poi.version}</version>
+    </dependency>
+
+    <!-- SLF4J API -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>${slf4j.version}</version>
+    </dependency>
+
+    <!-- Log4j2 binding for SLF4J -->
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-slf4j-impl</artifactId>
+      <version>${log4j.version}</version>
+    </dependency>
+
+    <!-- Log4j2 core and API -->
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-core</artifactId>
+      <version>${log4j.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-api</artifactId>
+      <version>${log4j.version}</version>
+    </dependency>
+
+    <!-- Extent Reports -->
+    <dependency>
+      <groupId>com.aventstack</groupId>
+      <artifactId>extentreports</artifactId>
+      <version>5.1.2</version>
+    </dependency>
+
+    <!-- Allure TestNG Integration -->
+    <dependency>
+      <groupId>io.qameta.allure</groupId>
+      <artifactId>allure-testng</artifactId>
+      <version>${allure.version}</version>
+    </dependency>
+
+    <!-- AspectJ Weaver -->
+    <dependency>
+      <groupId>org.aspectj</groupId>
+      <artifactId>aspectjweaver</artifactId>
+      <version>${aspectj.version}</version>
+    </dependency>
+
   </dependencies>
 
   <build>
-     <plugins>
-        <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-compiler-plugin</artifactId>
-            <version>3.8.1</version> <!-- You can specify the version you want -->
-            <configuration>
-                <source>11</source>  <!-- Source version (Java version you are using for your code) -->
-                <target>11</target>  <!-- Target version (Java version you want the code to be compiled to) -->
-            </configuration>
-        </plugin>
-        
-        <plugin>
+    <plugins>
+
+      <!-- Compiler plugin -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.10.1</version>
+        <configuration>
+          <source>${maven.compiler.source}</source>
+          <target>${maven.compiler.target}</target>
+        </configuration>
+      </plugin>
+
+      <!-- Surefire plugin to run tests -->
+      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.5</version> <!-- Use the latest version -->
-        
+        <version>3.2.5</version>
         <configuration>
-        	    <forkCount>3</forkCount>             <!-- 2 JVMs in parallel -->
-			    <reuseForks>true</reuseForks>        <!-- Reuse JVMs -->
-			    <suiteXmlFiles>
-			      <suiteXmlFile>src/test/resources/testRunner/regression.xml</suiteXmlFile>
-			    </suiteXmlFiles>
-        		
-        		<argLine>
-            		-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
-        		</argLine>
-        		<!--<argLine>-Xmx1024m</argLine>  ✅ Java 11 compatible -->
-        		
+          <forkCount>1</forkCount> <!-- increase if tests support parallel -->
+          <reuseForks>true</reuseForks>
+          <suiteXmlFiles>
+            <suiteXmlFile>src/test/resources/testRunner/regression.xml</suiteXmlFile>
+          </suiteXmlFiles>
+          <argLine>
+            -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
+          </argLine>
         </configuration>
-        
         <dependencies>
-        	<dependency>
-        	  	<groupId>org.aspectj</groupId>
-        	  	<artifactId>aspectjweaver</artifactId>
-        	  	<version>${aspectj.version}</version>
-        	</dependency>
+          <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>${aspectj.version}</version>
+          </dependency>
         </dependencies>
-        
       </plugin>
-      
-       <plugin>
+
+      <!-- Allure Maven Plugin for report generation -->
+      <plugin>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-maven</artifactId>
+        <version>2.10.0</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>report</goal>
+              <goal>serve</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Optional deploy plugin -->
+      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-deploy-plugin</artifactId>
-        <version>2.8.2</version> <!-- Use the latest version -->
-       </plugin>
-      
+        <version>2.8.2</version>
+      </plugin>
+
     </plugins>
-        
   </build>
+
+  <repositories>
+    <repository>
+      <id>central</id>
+      <url>https://repo.maven.apache.org/maven2</url>
+    </repository>
+  </repositories>
+
 </project>
