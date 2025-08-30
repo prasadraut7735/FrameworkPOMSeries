@@ -1,46 +1,46 @@
-pipeline{
-	agent any
-	
-	stages{
-		stage("build"){
-			steps{
-				echo("build the project")
-			}
-		}
-		stage("Run unit test"){
-			steps{
-				echo("run UTs")
-			}
-		}
-		stage("Run integration test"){
-			step{
-				echo("run ITs")
-			}
-		}
-		stage("Deploy to dev"){
-			step{
-				echo("deploy to dev")
-			}
-		}
-		stage("Run sanity test cases on stage"){
-			step{
-				echo("run sanity test cases on stage")
-			}
-		}
-		stage("Deploy to UAT"){
-			step{
-				echo("deploy to UAT")
-			}
-		}
-		stage("Run sanity test cases on UAT"){
-			step{
-				echo("run sanity test cases on UAT")
-			}
-		}
-		stage("Deploy to Prod"){
-			step{
-				echo("deploy to Prod")
-			}
-		}		
-	}
+pipeline {
+    agent any
+
+    stages {
+        stage("Build") {
+            steps {
+                echo "Build the project"
+            }
+        }
+        stage("Run Unit Test") {
+            steps {
+                echo "Run UTs"
+            }
+        }
+        stage("Run Integration Test") {
+            steps {
+                echo "Run ITs"
+            }
+        }
+        stage("Deploy to Dev") {
+            steps {
+                echo "Deploy to Dev"
+            }
+        }
+        stage("Run Sanity Test Cases on Stage") {
+            steps {
+                echo "Run sanity test cases on Stage"
+            }
+        }
+        stage("Deploy to UAT") {
+            steps {
+                echo "Deploy to UAT"
+            }
+        }
+        stage("Run Sanity Test Cases on UAT") {
+            steps {
+                echo "Run sanity test cases on UAT"
+            }
+        }
+        stage("Deploy to Prod") {
+            steps {
+                echo "Deploy to Prod"
+            }
+        }
+    }
 }
