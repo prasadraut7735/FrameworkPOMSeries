@@ -22,6 +22,21 @@ pipeline {
                 echo "Deploy to Dev"
             }
         }
+        
+        stage("Deploy to QA") {
+            steps {
+                echo "Deploy to QA"
+            }
+        }
+        stage("Run the Regression") {
+            steps {
+                echo "Run the Regression"
+            }
+        stage("Deploy to Stage") {
+            steps {
+                echo "Deploy to Stage"
+            }
+        }
         stage("Run Sanity Test Cases on Stage") {
             steps {
                 echo "Run sanity test cases on Stage"
