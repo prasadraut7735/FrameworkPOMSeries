@@ -32,6 +32,7 @@ pipeline {
             steps {
                 echo "Run the Regression"
             }
+        }
         stage("Deploy to Stage") {
             steps {
                 echo "Deploy to Stage"
