@@ -20,13 +20,13 @@
 	</test>
 
 	<test name="AccountTest">
-		<parameter name="browser" value="edge" />
+		<parameter name="browser" value="chrome" />
 		<classes>
 			<class name="com.qa.openkart.tests.AccountsPageTest" />
 		</classes>
 	</test>
 	<test name="ProductInfoPageTest">
-		<parameter name="browser" value="firefox" />
+		<parameter name="browser" value="chrome" />
 		<classes>
 			<class name="com.qa.openkart.tests.ProductInfoPageTest" />
 		</classes>
